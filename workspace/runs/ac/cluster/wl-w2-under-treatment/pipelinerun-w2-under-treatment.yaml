@@ -1,0 +1,62 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: treatment-w2-under-ac
+  namespace: kalantar-0
+spec:
+  params:
+  - name: experimentId
+    value: ac
+  - name: runName
+    value: ac
+  - name: namespace
+    value: kalantar-0
+  - name: phase
+    value: treatment
+  - name: gaieConfig
+    value: '{"inferenceExtension": {"image": {"hub": "ghcr.io/kalantar", "name": "llm-d-inference-scheduler",
+      "tag": "ac", "pullPolicy": "Always"}, "pluginsConfigFile": "custom-plugins.yaml",
+      "flags": {"v": 3}, "monitoring": {"interval": "5s"}, "extProcPort": 9002, "extraContainerPorts":
+      [{"name": "zmq", "containerPort": 5557, "protocol": "TCP"}], "extraServicePorts":
+      [{"name": "zmq", "port": 5557, "targetPort": 5557, "protocol": "TCP"}], "env":
+      [{"name": "HF_TOKEN", "valueFrom": {"secretKeyRef": {"name": "hf-secret", "key":
+      "HF_TOKEN"}}}], "pluginsCustomConfig": {"custom-plugins.yaml": "apiVersion:
+      inference.networking.x-k8s.io/v1alpha1\nkind: EndpointPickerConfig\nplugins:\n-
+      type: quintic-shed-admitter\n  name: quintic-shed\n  parameters:\n    queueDepthThreshold:
+      5\n    kvCacheUtilThreshold: 0.8\n    power: 5\n    k: 300\n- type: random-picker\nsaturationDetector:\n  queueDepthThreshold:
+      999999999\n  kvCacheUtilThreshold: 0.999\nschedulingProfiles:\n- name: default\n  plugins:\n  -
+      pluginRef: random-picker\n"}}, "provider": {"name": "istio"}, "istio": {"destinationRule":
+      {"trafficPolicy": {"connectionPool": {"http": {"http1MaxPendingRequests": 256000,
+      "maxRequestsPerConnection": 256000, "http2MaxRequests": 256000, "idleTimeout":
+      "900s"}, "tcp": {"maxConnections": 256000, "maxConnectionDuration": "1800s",
+      "connectTimeout": "900s"}}}}}}'
+  - name: inferenceObjectives
+    value: '[{"name": "critical", "priority": 100}, {"name": "standard", "priority":
+      0}, {"name": "batch", "priority": -10}, {"name": "sheddable", "priority": -50}]'
+  - name: workloadName
+    value: w2_under
+  - name: workloadSpec
+    value: "{aggregate_rate: 35, category: language, clients: [{arrival: {process:\
+      \ poisson}, id: critical,\n      input_distribution: {params: {max: 2048, mean:\
+      \ 1024, min: 256, std_dev: 256},\n        type: gaussian}, output_distribution:\
+      \ {params: {max: 512, mean: 256, min: 32,\n          std_dev: 64}, type: gaussian},\
+      \ rate_fraction: 0.3, slo_class: critical,\n      streaming: true}, {arrival:\
+      \ {process: poisson}, id: sheddable, input_distribution: {\n        params:\
+      \ {max: 2048, mean: 1024, min: 256, std_dev: 256}, type: gaussian},\n      output_distribution:\
+      \ {params: {max: 512, mean: 256, min: 32, std_dev: 64}, type: gaussian},\n \
+      \     rate_fraction: 0.7, slo_class: sheddable, streaming: true}], num_requests:\
+      \ 6300,\n  seed: 42, version: '2'}"
+  pipelineRef:
+    name: sim2real-ac
+  timeouts:
+    pipeline: 4h
+  workspaces:
+  - name: model-cache
+    persistentVolumeClaim:
+      claimName: model-pvc
+  - name: data-storage
+    persistentVolumeClaim:
+      claimName: data-pvc
+  - name: hf-credentials
+    secret:
+      secretName: hf-secret

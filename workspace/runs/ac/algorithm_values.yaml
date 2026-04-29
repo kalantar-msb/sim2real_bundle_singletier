@@ -1,0 +1,505 @@
+observe:
+  image: ghcr.io/inference-sim/blis:v0.7.10
+  workloads:
+  - aggregate_rate: 10
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.1
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.9
+      slo_class: sheddable
+      streaming: true
+    num_requests: 8100
+    seed: 42
+    version: '2'
+    workload_name: blindspot_mid
+  - aggregate_rate: 5
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.1
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.9
+      slo_class: sheddable
+      streaming: true
+    num_requests: 3780
+    seed: 42
+    version: '2'
+    workload_name: blindspot_under
+  - aggregate_rate: 10
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.8
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.2
+      slo_class: sheddable
+      streaming: true
+    num_requests: 8100
+    seed: 42
+    version: '2'
+    workload_name: chatbot_mid
+  - aggregate_rate: 5
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.8
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 8192
+          mean: 4096
+          min: 512
+          std_dev: 1024
+        type: gaussian
+      output_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 128
+          std_dev: 256
+        type: gaussian
+      rate_fraction: 0.2
+      slo_class: sheddable
+      streaming: true
+    num_requests: 3780
+    seed: 42
+    version: '2'
+    workload_name: chatbot_under
+  - aggregate_rate: 95
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 4096
+          mean: 2048
+          min: 256
+          std_dev: 512
+        type: gaussian
+      output_distribution:
+        params:
+          max: 256
+          mean: 128
+          min: 16
+          std_dev: 32
+        type: gaussian
+      rate_fraction: 0.3
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 4096
+          mean: 2048
+          min: 256
+          std_dev: 512
+        type: gaussian
+      output_distribution:
+        params:
+          max: 256
+          mean: 128
+          min: 16
+          std_dev: 32
+        type: gaussian
+      rate_fraction: 0.7
+      slo_class: sheddable
+      streaming: true
+    num_requests: 40500
+    seed: 42
+    version: '2'
+    workload_name: codecompletion_mid
+  - aggregate_rate: 40
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 4096
+          mean: 2048
+          min: 256
+          std_dev: 512
+        type: gaussian
+      output_distribution:
+        params:
+          max: 256
+          mean: 128
+          min: 16
+          std_dev: 32
+        type: gaussian
+      rate_fraction: 0.3
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 4096
+          mean: 2048
+          min: 256
+          std_dev: 512
+        type: gaussian
+      output_distribution:
+        params:
+          max: 256
+          mean: 128
+          min: 16
+          std_dev: 32
+        type: gaussian
+      rate_fraction: 0.7
+      slo_class: sheddable
+      streaming: true
+    num_requests: 16200
+    seed: 42
+    version: '2'
+    workload_name: codecompletion_under
+  - aggregate_rate: 90
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.5
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.5
+      slo_class: sheddable
+      streaming: true
+    num_requests: 16200
+    seed: 42
+    version: '2'
+    workload_name: w1_mid
+  - aggregate_rate: 35
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.5
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.5
+      slo_class: sheddable
+      streaming: true
+    num_requests: 6300
+    seed: 42
+    version: '2'
+    workload_name: w1_under
+  - aggregate_rate: 90
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.3
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.7
+      slo_class: sheddable
+      streaming: true
+    num_requests: 16200
+    seed: 42
+    version: '2'
+    workload_name: w2_mid
+  - aggregate_rate: 35
+    category: language
+    clients:
+    - arrival:
+        process: poisson
+      id: critical
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.3
+      slo_class: critical
+      streaming: true
+    - arrival:
+        process: poisson
+      id: sheddable
+      input_distribution:
+        params:
+          max: 2048
+          mean: 1024
+          min: 256
+          std_dev: 256
+        type: gaussian
+      output_distribution:
+        params:
+          max: 512
+          mean: 256
+          min: 32
+          std_dev: 64
+        type: gaussian
+      rate_fraction: 0.7
+      slo_class: sheddable
+      streaming: true
+    num_requests: 6300
+    seed: 42
+    version: '2'
+    workload_name: w2_under
+stack:
+  gaie:
+    baseline:
+      helmValues:
+        inferenceExtension:
+          pluginsCustomConfig:
+            custom-plugins.yaml: "apiVersion: inference.networking.x-k8s.io/v1alpha1\n\
+              kind: EndpointPickerConfig\nplugins:\n- type: random-picker\nschedulingProfiles:\n\
+              - name: default\n  plugins:\n  - pluginRef: random-picker\n    weight:\
+              \ 1\n"
+    treatment:
+      helmValues:
+        inferenceExtension:
+          image:
+            hub: ghcr.io/kalantar
+            name: llm-d-inference-scheduler
+            tag: ac
+          pluginsCustomConfig:
+            custom-plugins.yaml: "apiVersion: inference.networking.x-k8s.io/v1alpha1\n\
+              kind: EndpointPickerConfig\nplugins:\n- type: quintic-shed-admitter\n\
+              \  name: quintic-shed\n  parameters:\n    queueDepthThreshold: 5\n \
+              \   kvCacheUtilThreshold: 0.8\n    power: 5\n    k: 300\n- type: random-picker\n\
+              saturationDetector:\n  queueDepthThreshold: 999999999\n  kvCacheUtilThreshold:\
+              \ 0.999\nschedulingProfiles:\n- name: default\n  plugins:\n  - pluginRef:\
+              \ random-picker\n"
+  model:
+    helmValues:
+      decode:
+        containers:
+        - env:
+          - name: GAIE_RELEASE_NAME_POSTFIX
+            value: sim2real-ac

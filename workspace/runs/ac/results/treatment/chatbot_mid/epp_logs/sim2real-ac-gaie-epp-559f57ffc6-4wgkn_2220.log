@@ -1,0 +1,54 @@
+{"level":"debug","ts":"2026-04-24T22:20:00Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"03297aa2-5f91-9842-829a-ac3f0548112f"}
+{"level":"debug","ts":"2026-04-24T22:20:00Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"279d2e53-fb4c-4dcc-8d3b-c81f4fe2bd47"}
+{"level":"debug","ts":"2026-04-24T22:20:01Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"8640d080-b794-4779-a41d-476dfdd0ffd1"}
+{"level":"debug","ts":"2026-04-24T22:20:03Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"ac0929e4-1521-4c23-b746-3fa9a082a8b4"}
+{"level":"debug","ts":"2026-04-24T22:20:04Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"e74997ee-2dde-430b-8ccf-d808b3143234"}
+2026/04/24 22:20:05 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:20:08Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"ee01fb9a-b23d-49a2-b0b5-47af26f8ab11"}
+{"level":"debug","ts":"2026-04-24T22:20:08Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"d62fc82c-64e7-4338-b69c-b7fe83f21e10"}
+{"level":"debug","ts":"2026-04-24T22:20:10Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"b2a9132f-b03a-4494-9f06-72d30cc52ec1"}
+{"level":"debug","ts":"2026-04-24T22:20:10Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"3e3b1651-aa61-4ee9-b9ed-65cc5610b6d5"}
+{"level":"debug","ts":"2026-04-24T22:20:11Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"e855d78f-8d89-4ebe-a413-155a15aa3ec7"}
+{"level":"debug","ts":"2026-04-24T22:20:12Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"52044799-bba7-4fb4-ab9e-90296a378427"}
+{"level":"debug","ts":"2026-04-24T22:20:12Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"ab317af8-0629-4689-9d73-d256735a8ffd"}
+{"level":"debug","ts":"2026-04-24T22:20:12Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"dc601464-e797-4b14-b8c0-84cc15b9a8fb"}
+{"level":"debug","ts":"2026-04-24T22:20:14Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"039d7faf-5d31-497b-b730-788acc512c10"}
+{"level":"debug","ts":"2026-04-24T22:20:14Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"eae80b39-91fd-4c37-a50d-299cd59d34d7"}
+{"level":"debug","ts":"2026-04-24T22:20:14Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"18d145ff-6867-4c8e-81e3-6cd352af2094"}
+2026/04/24 22:20:15 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:20:15Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"e3e83e14-77df-4a47-82e2-0f87dc303cf0"}
+{"level":"debug","ts":"2026-04-24T22:20:15Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"de42d7d5-b414-46a9-aa2a-800952173fb9"}
+{"level":"debug","ts":"2026-04-24T22:20:17Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"37d6825c-021a-4f2f-87d2-e07b43024e63"}
+{"level":"debug","ts":"2026-04-24T22:20:17Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"48a4ce97-c02b-4992-8488-29494487de88"}
+{"level":"debug","ts":"2026-04-24T22:20:18Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"cd7414de-1183-4e0b-bb4c-26467eae7cbd"}
+{"level":"debug","ts":"2026-04-24T22:20:20Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"6d32d001-e3fd-49a2-9a6c-14ec28770d37"}
+{"level":"debug","ts":"2026-04-24T22:20:21Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"6baf1501-b247-4471-93a1-dee26aca3997"}
+{"level":"debug","ts":"2026-04-24T22:20:24Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"d1a18a49-b1ec-4876-8edb-8d5a28793014"}
+2026/04/24 22:20:25 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:20:29Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"5e644685-2a95-44bc-99b1-20161dc8c8b2"}
+2026/04/24 22:20:35 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:20:35Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"fa22870b-cfb7-4600-b4f6-67bef6f13bcb"}
+{"level":"debug","ts":"2026-04-24T22:20:44Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"fedae24d-071f-49df-81f9-db471e1bd809"}
+{"level":"debug","ts":"2026-04-24T22:20:49Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"b5ebf2f6-6dc2-4dbc-b78a-c1f288953a4d"}
+2026/04/24 22:20:50 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:20:52Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"2578b548-e5d3-4ae4-9807-eedb8985c64c"}
+{"level":"debug","ts":"2026-04-24T22:20:55Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"a9dedf05-ecd8-439b-a144-9ebe7f051cb2"}
+2026/04/24 22:21:05 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:21:07Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"0c772dd1-e4ea-41a0-b6a1-594f5b166651"}
+{"level":"debug","ts":"2026-04-24T22:21:08Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"5bb63fe5-e1cf-4e7f-aee3-01aea6619512"}
+{"level":"debug","ts":"2026-04-24T22:21:10Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"b0b2fb1c-893d-459e-b26b-7522f0add560"}
+{"level":"debug","ts":"2026-04-24T22:21:12Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"1bdf85c1-7753-444a-86de-09e89998689b"}
+2026/04/24 22:21:15 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:21:16Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"1de58422-08ca-4e3e-8486-101c6cc61274"}
+{"level":"debug","ts":"2026-04-24T22:21:16Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"3acdff61-bb04-47e9-a55a-a766e3301a02"}
+{"level":"debug","ts":"2026-04-24T22:21:20Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"708e7352-4fd5-4651-8a73-e1a2f5471f18"}
+{"level":"debug","ts":"2026-04-24T22:21:24Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"dc732cf7-191e-4944-930d-241097ab41f6"}
+{"level":"debug","ts":"2026-04-24T22:21:27Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"686c5fbe-0d8f-4f19-bfd0-8451349f8fe1"}
+{"level":"debug","ts":"2026-04-24T22:21:28Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"9d03fb88-393b-467f-a983-9726635f3da9"}
+2026/04/24 22:21:30 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:21:34Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"3e7abbf4-1468-4022-81cf-2a6f2c97cc23"}
+{"level":"debug","ts":"2026-04-24T22:21:35Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"77a18bf0-a1fe-4e20-9bae-9a2f364c18ae"}
+{"level":"debug","ts":"2026-04-24T22:21:38Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"3e103188-7907-49e7-978a-c04c21a8d9bf"}
+2026/04/24 22:21:45 traces export: exporter export timeout: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4317: connect: connection refused"
+{"level":"debug","ts":"2026-04-24T22:21:49Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"467ae9dd-3af3-4fc5-aa43-8b17961f8600"}
+{"level":"debug","ts":"2026-04-24T22:21:52Z","caller":"handlers/server.go:390","msg":"EPP sent response body back to proxy","x-request-id":"a05f2002-42cb-4a89-b34d-c6ddd7c8ff2f"}
