@@ -1,0 +1,93 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: treatment-chatbot-under-rf
+  namespace: kalantar-0
+spec:
+  params:
+  - name: experimentId
+    value: rf
+  - name: runName
+    value: rf
+  - name: namespace
+    value: kalantar-0
+  - name: phase
+    value: treatment
+  - name: scenarioContent
+    value: "scenario:\n- decode:\n    extraEnvVars:\n    - name: GAIE_RELEASE_NAME_POSTFIX\n\
+      \    - name: NAMESPACE\n      valueFrom:\n        fieldRef:\n          fieldPath:\
+      \ metadata.namespace\n    - name: POD_IP\n      valueFrom:\n        fieldRef:\n\
+      \          apiVersion: v1\n          fieldPath: status.podIP\n    - name: PYTHONHASHSEED\n\
+      \      value: '42'\n    - name: TRITON_CACHE_DIR\n      value: /tmp/.triton-cache\n\
+      \    replicas: 4\n    vllm:\n      additionalFlags:\n      - --max-num-seqs=256\n\
+      \      - --max-num-batched-tokens=2048\n      - --no-enable-prefix-caching\n\
+      \      - --enable-chunked-prefill\n  extraObjects:\n  - apiVersion: inference.networking.x-k8s.io/v1alpha2\n\
+      \    kind: InferenceObjective\n    metadata:\n      name: critical\n    spec:\n\
+      \      poolRef:\n        name: ${model.idLabel}-gaie\n      priority: 100\n\
+      \  - apiVersion: inference.networking.x-k8s.io/v1alpha2\n    kind: InferenceObjective\n\
+      \    metadata:\n      name: standard\n    spec:\n      poolRef:\n        name:\
+      \ ${model.idLabel}-gaie\n      priority: 0\n  - apiVersion: inference.networking.x-k8s.io/v1alpha2\n\
+      \    kind: InferenceObjective\n    metadata:\n      name: sheddable\n    spec:\n\
+      \      poolRef:\n        name: ${model.idLabel}-gaie\n      priority: -10\n\
+      \  - apiVersion: inference.networking.x-k8s.io/v1alpha2\n    kind: InferenceObjective\n\
+      \    metadata:\n      name: batch\n    spec:\n      poolRef:\n        name:\
+      \ ${model.idLabel}-gaie\n      priority: -50\n  huggingface:\n    secretName:\
+      \ hf-secret\n  images:\n    inferenceScheduler:\n      pullPolicy: Always\n\
+      \      repository: ghcr.io/kalantar/llm-d-inference-scheduler\n      tag: rf\n\
+      \    vllm:\n      pullPolicy: IfNotPresent\n      repository: ghcr.io/llm-d/llm-d-cuda\n\
+      \      tag: v0.6.0\n  inferenceExtension:\n    inferencePoolProviderConfig:\n\
+      \      destinationRule:\n        trafficPolicy:\n          connectionPool:\n\
+      \            http:\n              http1MaxPendingRequests: 256000\n        \
+      \      http2MaxRequests: 256000\n              idleTimeout: 900s\n         \
+      \     maxRequestsPerConnection: 256000\n            tcp:\n              connectTimeout:\
+      \ 900s\n              maxConnectionDuration: 1800s\n              maxConnections:\
+      \ 256000\n    pluginsConfigFile: custom-plugins.yaml\n    pluginsCustomConfig:\n\
+      \      custom-plugins.yaml: \"apiVersion: inference.networking.x-k8s.io/v1alpha1\\\
+      nkind:\\\n        \\ EndpointPickerConfig\\nplugins:\\n- type: quintic-shed-admitter\\\
+      n  name: quintic-shed\\n\\\n        \\  parameters:\\n    queueDepthThreshold:\
+      \ 5\\n    kvCacheUtilThreshold: 0.8\\n\\\n        \\    power: 5\\n    k: 300\\\
+      n- type: random-picker\\nsaturationDetector:\\n  queueDepthThreshold:\\\n  \
+      \      \\ 999999999\\n  kvCacheUtilThreshold: 0.999\\nschedulingProfiles:\\\
+      n- name: default\\n\\\n        \\  plugins:\\n  - pluginRef: random-picker\\\
+      n\"\n    verbosity: '3'\n  model:\n    blockSize: 64\n    gpuMemoryUtilization:\
+      \ 0.95\n    huggingfaceId: Qwen/Qwen3-14B\n    maxModelLen: 40960\n    name:\
+      \ Qwen/Qwen3-14B\n    path: models/Qwen/Qwen3-14B\n    shortName: qwen-qwen3-14b\n\
+      \    size: 1Ti\n  name: admission-control\n  serviceAccountOverride: default\n"
+  - name: specContent
+    value: "base_dir: /workspace/source/llm-d-benchmark\n\nvalues_file:\n  path: /workspace/source/llm-d-benchmark/config/templates/values/defaults.yaml\n\
+      \ntemplate_dir:\n  path: /workspace/source/llm-d-benchmark/config/templates/jinja\n\
+      \nscenario_file:\n  path: /tmp/llmdbench-config/scenario.yaml\n"
+  - name: workloadName
+    value: chatbot_under
+  - name: workloadSpec
+    value: "{aggregate_rate: 5, category: language, clients: [{arrival: {process:\
+      \ poisson}, id: critical,\n      input_distribution: {params: {max: 8192, mean:\
+      \ 4096, min: 512, std_dev: 1024},\n        type: gaussian}, output_distribution:\
+      \ {params: {max: 2048, mean: 1024, min: 128,\n          std_dev: 256}, type:\
+      \ gaussian}, rate_fraction: 0.8, slo_class: critical,\n      streaming: true},\
+      \ {arrival: {process: poisson}, id: sheddable, input_distribution: {\n     \
+      \   params: {max: 8192, mean: 4096, min: 512, std_dev: 1024}, type: gaussian},\n\
+      \      output_distribution: {params: {max: 2048, mean: 1024, min: 128, std_dev:\
+      \ 256},\n        type: gaussian}, rate_fraction: 0.2, slo_class: sheddable,\
+      \ streaming: true}],\n  num_requests: 3780, seed: 42, version: '2'}"
+  - name: benchmarkGitRepoUrl
+    value: https://github.com/llm-d/llm-d-benchmark.git
+  - name: benchmarkGitCommit
+    value: 9b9b573dc585962f89578e6d8c7dea2cbfc37060
+  - name: blisGitRepoUrl
+    value: https://github.com/inference-sim/inference-sim.git
+  - name: blisGitCommit
+    value: d06d3015f381d541ace24edfcb5258d5aaf8fe9c
+  - name: model
+    value: Qwen/Qwen3-14B
+  pipelineRef:
+    name: sim2real
+  timeouts:
+    pipeline: 4h
+  workspaces:
+  - name: data-storage
+    persistentVolumeClaim:
+      claimName: data-pvc
+  - name: source
+    persistentVolumeClaim:
+      claimName: source-pvc

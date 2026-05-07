@@ -1,0 +1,102 @@
+scenario:
+- decode:
+    extraEnvVars:
+    - name: GAIE_RELEASE_NAME_POSTFIX
+    - name: NAMESPACE
+      valueFrom:
+        fieldRef:
+          fieldPath: metadata.namespace
+    - name: POD_IP
+      valueFrom:
+        fieldRef:
+          apiVersion: v1
+          fieldPath: status.podIP
+    - name: PYTHONHASHSEED
+      value: '42'
+    - name: TRITON_CACHE_DIR
+      value: /tmp/.triton-cache
+    replicas: 4
+    vllm:
+      additionalFlags:
+      - --max-num-seqs=256
+      - --max-num-batched-tokens=2048
+      - --no-enable-prefix-caching
+      - --enable-chunked-prefill
+  extraObjects:
+  - apiVersion: inference.networking.x-k8s.io/v1alpha2
+    kind: InferenceObjective
+    metadata:
+      name: critical
+    spec:
+      poolRef:
+        name: ${model.idLabel}-gaie
+      priority: 100
+  - apiVersion: inference.networking.x-k8s.io/v1alpha2
+    kind: InferenceObjective
+    metadata:
+      name: standard
+    spec:
+      poolRef:
+        name: ${model.idLabel}-gaie
+      priority: 0
+  - apiVersion: inference.networking.x-k8s.io/v1alpha2
+    kind: InferenceObjective
+    metadata:
+      name: sheddable
+    spec:
+      poolRef:
+        name: ${model.idLabel}-gaie
+      priority: -10
+  - apiVersion: inference.networking.x-k8s.io/v1alpha2
+    kind: InferenceObjective
+    metadata:
+      name: batch
+    spec:
+      poolRef:
+        name: ${model.idLabel}-gaie
+      priority: -50
+  huggingface:
+    secretName: hf-secret
+  images:
+    inferenceScheduler:
+      pullPolicy: Always
+      repository: ghcr.io/kalantar/llm-d-inference-scheduler
+      tag: rf
+    vllm:
+      pullPolicy: IfNotPresent
+      repository: ghcr.io/llm-d/llm-d-cuda
+      tag: v0.6.0
+  inferenceExtension:
+    inferencePoolProviderConfig:
+      destinationRule:
+        trafficPolicy:
+          connectionPool:
+            http:
+              http1MaxPendingRequests: 256000
+              http2MaxRequests: 256000
+              idleTimeout: 900s
+              maxRequestsPerConnection: 256000
+            tcp:
+              connectTimeout: 900s
+              maxConnectionDuration: 1800s
+              maxConnections: 256000
+    pluginsConfigFile: custom-plugins.yaml
+    pluginsCustomConfig:
+      custom-plugins.yaml: "apiVersion: inference.networking.x-k8s.io/v1alpha1\nkind:\
+        \ EndpointPickerConfig\nplugins:\n- type: quintic-shed-admitter\n  name: quintic-shed\n\
+        \  parameters:\n    queueDepthThreshold: 5\n    kvCacheUtilThreshold: 0.8\n\
+        \    power: 5\n    k: 300\n- type: random-picker\nsaturationDetector:\n  queueDepthThreshold:\
+        \ 999999999\n  kvCacheUtilThreshold: 0.999\nschedulingProfiles:\n- name: default\n\
+        \  plugins:\n  - pluginRef: random-picker\n"
+    verbosity: '3'
+  model:
+    blockSize: 64
+    gpuMemoryUtilization: 0.95
+    huggingfaceId: Qwen/Qwen3-14B
+    maxModelLen: 40960
+    name: Qwen/Qwen3-14B
+    path: models/Qwen/Qwen3-14B
+    shortName: qwen-qwen3-14b
+    size: 1Ti
+  name: admission-control
+  serviceAccountOverride: default

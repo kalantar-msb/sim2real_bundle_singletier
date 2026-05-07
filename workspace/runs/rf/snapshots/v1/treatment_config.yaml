@@ -1,0 +1,25 @@
+scenario:
+  - name: "admission-control"
+
+    inferenceExtension:
+      pluginsConfigFile: custom-plugins.yaml
+      pluginsCustomConfig:
+        custom-plugins.yaml: |
+          apiVersion: inference.networking.x-k8s.io/v1alpha1
+          kind: EndpointPickerConfig
+          plugins:
+          - type: quintic-shed-admitter
+            name: quintic-shed
+            parameters:
+              queueDepthThreshold: 5
+              kvCacheUtilThreshold: 0.8
+              power: 5
+              k: 300
+          - type: random-picker
+          saturationDetector:
+            queueDepthThreshold: 999999999
+            kvCacheUtilThreshold: 0.999
+          schedulingProfiles:
+          - name: default
+            plugins:
+            - pluginRef: random-picker

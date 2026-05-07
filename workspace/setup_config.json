@@ -11,22 +11,17 @@
   "tektonc_dir": "/Users/kalantar/projects/go.workspace/src/github.com/inference-sim/sim2real/tektonc-data-collection",
   "sim2real_root": "/Users/kalantar/projects/go.workspace/src/github.com/inference-sim/sim2real",
   "container_runtime": "podman",
-  "current_run": "ac",
-  "setup_timestamp": "2026-04-24T21:02:25Z",
+  "current_run": "rf",
+  "setup_timestamp": "2026-05-06T16:48:35Z",
   "workspaces": {
-    "model-cache": {
-      "persistentVolumeClaim": {
-        "claimName": "model-pvc"
-      }
-    },
     "data-storage": {
       "persistentVolumeClaim": {
         "claimName": "data-pvc"
       }
     },
-    "hf-credentials": {
-      "secret": {
-        "secretName": "hf-secret"
+    "source": {
+      "persistentVolumeClaim": {
+        "claimName": "source-pvc"
       }
     }
   }

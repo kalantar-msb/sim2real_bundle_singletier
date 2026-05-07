@@ -6,6 +6,38 @@ scenario: admission_control
 algorithm:
   source: algorithm/admission.go
 
+target:
+  repo: llm-d-inference-scheduler
+
+config:
+  kind: EndpointPickerConfig
+  helm_path: gaie.treatment.helmValues.inferenceExtension.pluginsCustomConfig.custom-plugins.yaml
+
+observe:
+  request_multiplier: 1
+
+build:
+  commands:
+    - - go
+      - build
+      - ./...
+    - - go
+      - vet
+      - ./...
+
+epp_image:
+  upstream:
+    hub: ghcr.io/llm-d
+    name: llm-d-inference-scheduler
+    tag: v0.7.1
+    pullPolicy: Always
+  build:
+    hub: ghcr.io/kalantar
+    name: llm-d-inference-scheduler
+    tag: ac
+    platform: linux/amd64
+    pullPolicy: Always
+
 baseline:
   real:
     notes: |

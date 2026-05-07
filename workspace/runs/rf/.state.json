@@ -1,0 +1,56 @@
+{
+  "run_name": "rf",
+  "scenario": "admission_control",
+  "phases": {
+    "init": {
+      "status": "done",
+      "timestamp": "2026-05-05T12:13:08.930256+00:00"
+    },
+    "context": {
+      "status": "done",
+      "timestamp": "2026-05-05T12:13:08.972266+00:00",
+      "hash": "418e200c80e0",
+      "cached": false,
+      "path": "/Users/kalantar/projects/go.workspace/src/github.com/kalantar-msb/sim2real_bundle_singletier/workspace/context/admission_control/418e200c80e0.md",
+      "context_file_prepared": true,
+      "context_file_populated": true
+    },
+    "baseline_derivation": {
+      "status": "done",
+      "user_approved": true,
+      "timestamp": "2026-05-06T17:01:42.973684+00:00"
+    },
+    "treatment_derivation": {
+      "status": "done",
+      "user_approved": true,
+      "timestamp": "2026-05-06T17:05:57.944346+00:00"
+    },
+    "translate": {
+      "status": "done",
+      "timestamp": "2026-05-06T17:11:10.077636+00:00",
+      "files": [
+        "pkg/plugins/admission/quintic_shed_admitter.go",
+        "pkg/plugins/admission/quintic_shed_admitter_test.go"
+      ],
+      "review_rounds": 1,
+      "consensus": "1/1"
+    },
+    "assembly": {
+      "status": "done",
+      "timestamp": "2026-05-06T17:16:02.947000+00:00",
+      "packages": [
+        "baseline",
+        "treatment"
+      ]
+    },
+    "summary": {
+      "status": "done",
+      "timestamp": "2026-05-06T17:16:02.949692+00:00"
+    },
+    "gate": {
+      "status": "done",
+      "timestamp": "2026-05-06T17:16:05.830440+00:00",
+      "verdict": "READY TO DEPLOY"
+    }
+  }
+}

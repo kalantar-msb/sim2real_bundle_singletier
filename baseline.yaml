@@ -1,0 +1,79 @@
+scenario:
+  - name: "admission-control"
+
+    model:
+      name: Qwen/Qwen3-14B
+      shortName: qwen-qwen3-14b
+      path: models/Qwen/Qwen3-14B
+      huggingfaceId: Qwen/Qwen3-14B
+      size: 1Ti
+      maxModelLen: 40960
+      blockSize: 64
+      gpuMemoryUtilization: 0.95
+
+    # decided to keep this; probably should include all values to pin them
+    images:
+      vllm:
+        repository: ghcr.io/llm-d/llm-d-cuda
+        tag: v0.6.0
+        pullPolicy: IfNotPresent
+      inferenceScheduler:
+        repository: ghcr.io/llm-d/llm-d-inference-scheduler
+        tag: v0.7.1
+        pullPolicy: Always
+
+    # modelservice:
+    #   uriProtocol: hf #mk different from default and inference-scheduling
+    # but i think that was because we didn't have the model-download step which we now have
+
+    serviceAccountOverride: default
+
+    huggingface:
+      secretName: hf-secret #mk different from default.yaml
+
+    inferenceExtension:
+      verbosity: "3"
+      inferencePoolProviderConfig:
+        destinationRule:
+          trafficPolicy:
+            connectionPool:
+              http:
+                http1MaxPendingRequests: 256000
+                maxRequestsPerConnection: 256000
+                http2MaxRequests: 256000
+                idleTimeout: 900s
+              tcp:
+                maxConnections: 256000
+                maxConnectionDuration: 1800s
+                connectTimeout: 900s
+
+    decode:
+      replicas: 4
+
+      #mk should we add this one as in llm-d-benchmark scenarios
+      # initContainers:
+      #   - name: preprocess
+
+      vllm:
+        additionalFlags:
+          - "--max-num-seqs=256"
+          - "--max-num-batched-tokens=2048"
+          - "--no-enable-prefix-caching"
+          - "--enable-chunked-prefill"
+
+      extraEnvVars:
+        - name: GAIE_RELEASE_NAME_POSTFIX
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: status.podIP
+        - name: PYTHONHASHSEED
+          value: "42"
+        - name: TRITON_CACHE_DIR
+          value: /tmp/.triton-cache
+

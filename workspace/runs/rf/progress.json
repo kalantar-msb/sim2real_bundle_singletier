@@ -1,0 +1,142 @@
+{
+  "wl-blindspot-mid-baseline": {
+    "workload": "blindspot_mid",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-blindspot-mid-treatment": {
+    "workload": "blindspot_mid",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-blindspot-under-baseline": {
+    "workload": "blindspot_under",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-blindspot-under-treatment": {
+    "workload": "blindspot_under",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-chatbot-mid-baseline": {
+    "workload": "chatbot_mid",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-chatbot-mid-treatment": {
+    "workload": "chatbot_mid",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-chatbot-under-baseline": {
+    "workload": "chatbot_under",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-chatbot-under-treatment": {
+    "workload": "chatbot_under",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-codecompletion-mid-baseline": {
+    "workload": "codecompletion_mid",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-codecompletion-mid-treatment": {
+    "workload": "codecompletion_mid",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-codecompletion-under-baseline": {
+    "workload": "codecompletion_under",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-codecompletion-under-treatment": {
+    "workload": "codecompletion_under",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w1-mid-baseline": {
+    "workload": "w1_mid",
+    "package": "baseline",
+    "status": "done",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w1-mid-treatment": {
+    "workload": "w1_mid",
+    "package": "treatment",
+    "status": "done",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w1-under-baseline": {
+    "workload": "w1_under",
+    "package": "baseline",
+    "status": "done",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w1-under-treatment": {
+    "workload": "w1_under",
+    "package": "treatment",
+    "status": "done",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w2-mid-baseline": {
+    "workload": "w2_mid",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w2-mid-treatment": {
+    "workload": "w2_mid",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w2-under-baseline": {
+    "workload": "w2_under",
+    "package": "baseline",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  },
+  "wl-w2-under-treatment": {
+    "workload": "w2_under",
+    "package": "treatment",
+    "status": "pending",
+    "namespace": null,
+    "retries": 0
+  }
+}
